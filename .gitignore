@@ -1,0 +1,7 @@
+.env
+*.env
+!config.example.env
+*.session
+__pycache__/
+*.pyc
+.pytest_cache/

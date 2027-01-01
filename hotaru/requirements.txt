@@ -1,0 +1,4 @@
+telethon>=1.36
+pysocks>=1.7
+flask>=3.0
+qrcode>=7.4

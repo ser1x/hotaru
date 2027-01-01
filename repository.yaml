@@ -1,0 +1,5 @@
+# Home Assistant app repository: добавьте URL этого репозитория в
+# Settings → Apps → Add-on Store → ⋮ → Repositories.
+name: "hotaru add-ons"
+url: "https://github.com/ser1x/hotaru"
+maintainer: "ser1x"

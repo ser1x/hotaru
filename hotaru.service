@@ -1,0 +1,20 @@
+[Unit]
+Description=hotaru userbot + VPN subscription supervisor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hotaru
+Group=hotaru
+WorkingDirectory=/var/lib/hotaru
+EnvironmentFile=/etc/hotaru/hotaru.env
+ExecStart=/opt/hotaru/venv/bin/python3 /opt/hotaru/subctl.py daemon
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

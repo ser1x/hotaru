@@ -1,0 +1,45 @@
+name: "hotaru VPN + userbot"
+version: "1.1.0"
+slug: hotaru
+description: "VPN-подписка, mihomo и Telegram userbot (Telethon) со статусом в Home Assistant"
+url: "https://github.com/ser1x/hotaru"
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+host_network: true
+
+options:
+  subscription_url: ""
+  api_id: 0
+  api_hash: ""
+  allowed_user_ids: ""
+  session_file: "/data/hotaru.session"
+  control_token: ""
+  refresh_hours: 6
+  test_url: "https://telegram.org"
+  socks_port: 7891
+  mixed_port: 7890
+  api_port: 9090
+  dns_port: 1053
+  control_port: 8081
+  ui_port: 8080
+  log_level: info
+
+schema:
+  subscription_url: str
+  api_id: int
+  api_hash: password
+  allowed_user_ids: str
+  session_file: str
+  control_token: password
+  refresh_hours: int
+  test_url: url
+  socks_port: port
+  mixed_port: port
+  api_port: port
+  dns_port: port
+  control_port: port
+  ui_port: port
+  log_level: list(info|warning|error)
