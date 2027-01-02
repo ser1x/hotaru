@@ -149,6 +149,24 @@ def test_invalid_subscription() -> None:
     raise AssertionError("ожидалась SubscriptionError")
 
 
+def test_subscription_url_quotes() -> None:
+    assert (
+        subctl._normalize_subscription_url('"https://example.com/sub"')
+        == "https://example.com/sub"
+    )
+    assert (
+        subctl._normalize_subscription_url("'https://example.com/sub")
+        == "https://example.com/sub"
+    )
+
+    try:
+        subctl._normalize_subscription_url('"https://')
+    except subctl.SubscriptionError as err:
+        assert "без кавычек" in str(err)
+    else:
+        raise AssertionError("ожидалась ошибка для неполного URL")
+
+
 def test_render_config() -> None:
     proxies, _ = subctl.normalize(CLASH)
     document = yaml.safe_load(subctl.render_config(proxies, cfg()))

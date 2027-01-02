@@ -1,5 +1,5 @@
 name: "hotaru VPN + userbot"
-version: "1.1.6"
+version: "1.1.7"
 slug: hotaru
 description: "VPN-подписка, mihomo и Telegram userbot (Telethon) со статусом в Home Assistant"
 url: "https://github.com/ser1x/hotaru"

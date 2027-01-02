@@ -153,11 +153,27 @@ def _resolve_session(workdir: Path) -> Path:
     return configured or (workdir / "hotaru.session")
 
 
+def _normalize_subscription_url(raw: str) -> str:
+    url = raw.strip().strip("\"'").strip()
+    if not url:
+        raise SubscriptionError("не задана SUBSCRIPTION_URL")
+    parsed = urlparse(url)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        raise SubscriptionError(
+            "SUBSCRIPTION_URL некорректен: укажите полный http(s) URL без "
+            "кавычек (например, https://example.com/sub)"
+        )
+    return url
+
+
 def load_config() -> dict[str, Any]:
     _load_addon_options()
     workdir = Path(os.environ.get("WORK_DIR", "/var/lib/hotaru")).expanduser()
+    subscription_url = _normalize_subscription_url(
+        os.environ.get("SUBSCRIPTION_URL", "")
+    )
     cfg: dict[str, Any] = {
-        "subscription_url": os.environ.get("SUBSCRIPTION_URL", "").strip(),
+        "subscription_url": subscription_url,
         "mihomo_bin": os.environ.get("MIHOMO_BIN", "/usr/local/bin/mihomo").strip(),
         "workdir": workdir,
         "config_path": workdir / "mihomo.yaml",
@@ -177,8 +193,6 @@ def load_config() -> dict[str, Any]:
         "bot_script": Path(__file__).resolve().with_name("hotaru.py"),
         "python": sys.executable,
     }
-    if not cfg["subscription_url"]:
-        raise SubscriptionError("не задана SUBSCRIPTION_URL")
     return cfg
 
 
