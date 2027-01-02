@@ -1,6 +1,12 @@
 #!/bin/sh
 set -eu
 
+# s6-overlay can launch this entrypoint as a child process. In that case run
+# the app directly instead of entering s6-overlay-suexec, which requires PID 1.
+if [ "$$" != "1" ]; then
+  echo "[run.sh] PID $$ != 1: запуск приложения напрямую"
+fi
+
 if [ ! -x /data/mihomo ]; then
   echo "[mihomo] downloading..."
   arch="$(uname -m)"
@@ -19,6 +25,4 @@ export WORK_DIR=/data
 export MIHOMO_BIN=/data/mihomo
 export PYTHONUNBUFFERED=1
 
-# Зависимости аддона стоят в /opt/venv (см. Dockerfile), поэтому запускаем
-# именно его интерпретатор: это надёжнее, чем полагаться на PATH.
 exec /opt/venv/bin/python /app/subctl.py daemon
