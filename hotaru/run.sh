@@ -19,4 +19,6 @@ export WORK_DIR=/data
 export MIHOMO_BIN=/data/mihomo
 export PYTHONUNBUFFERED=1
 
-exec python3 /app/subctl.py daemon
+# Зависимости аддона стоят в /opt/venv (см. Dockerfile), поэтому запускаем
+# именно его интерпретатор: это надёжнее, чем полагаться на PATH.
+exec /opt/venv/bin/python /app/subctl.py daemon
