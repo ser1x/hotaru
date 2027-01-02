@@ -23,4 +23,4 @@ LABEL io.hass.version="${BUILD_VERSION}" \
 
 ENV PATH="/opt/venv/bin:${PATH}"
 
-CMD ["/run.sh"]
+ENTRYPOINT ["/run.sh"]
