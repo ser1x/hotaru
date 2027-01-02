@@ -9,7 +9,12 @@ if [ ! -x /data/mihomo ]; then
     aarch64|arm64) mi_arch="arm64" ;;
     *) echo "[mihomo] unsupported architecture: $arch" >&2; exit 1 ;;
   esac
-  url="https://github.com/MetaCubeX/mihomo/releases/latest/download/mihomo-linux-${mi_arch}-gnu.gz"
+  release_tag="$(curl -fsSL --retry 3 https://api.github.com/repos/MetaCubeX/mihomo/releases/latest | jq -er '.tag_name')"
+  case "$release_tag" in
+    v[0-9]*) ;;
+    *) echo "[mihomo] invalid release tag: $release_tag" >&2; exit 1 ;;
+  esac
+  url="https://github.com/MetaCubeX/mihomo/releases/download/${release_tag}/mihomo-linux-${mi_arch}-${release_tag}.gz"
   curl -fL --retry 3 -o /tmp/mihomo.gz "$url"
   gunzip -c /tmp/mihomo.gz > /data/mihomo
   chmod +x /data/mihomo
