@@ -9,7 +9,7 @@
 ## Структура репозитория
 
 ```text
-repository.yaml                 # метаданные репозитория
+repository.yaml                 # метаданные этого репозитория
 hotaru/
   config.yaml                   # опции/схема аддона
   Dockerfile                    # base HA + Python + зависимости
@@ -24,17 +24,16 @@ config.example.env              # пример для обычного Linux (н
 hotaru.service                  # systemd-юнит для обычного Linux (не аддон)
 ```
 
-## 1. Проверьте доступность репозитория
+## 1. Репозиторий на GitHub
 
-Для стандартной установки аддона Home Assistant репозиторий должен быть
-публичным. Убедитесь, что GitHub показывает его как Public.
+Проект размещён в публичном репозитории `https://github.com/ser1x/hotaru`.
 
 Картинка/иконка не обязательны.
 
 ## 2. Добавьте репозиторий в HA
 
 Настройки → Apps (в старых версиях — Add-ons) → Add-on Store → ⋮ →
-Repositories → вставьте URL репозитория, например
+Repositories → вставьте URL репозитория
 `https://github.com/ser1x/hotaru` → Add → обновите список аддонов.
 
 Дальше: Install у приложения **hotaru VPN + userbot**. Первая сборка образа
